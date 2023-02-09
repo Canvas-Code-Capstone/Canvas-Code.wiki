@@ -17,4 +17,18 @@ Our solution will be a browser extension, starting with a chrome extension appli
 [Technical Specifications](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Grader-Technical-Specification)
 
 
+# Developers
+[fkogge](https://github.com/fkogge)
+
+[gaaliciA1990](https://github.com/gaaliciA1990)
+
+[hectorJH](https://github.com/hectorJH)
+
+[oshamoil](https://github.com/oshamoil)
+
+[Silvuurleaf](https://github.com/Silvuurleaf)
+
+[SanchitaJain4](https://github.com/SanchitaJain4)
+
+
 
