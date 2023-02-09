@@ -10,7 +10,7 @@ Our solution will be a browser extension, starting with a chrome extension appli
 # Documentation
 [How to run our program]() *wiki coming soon*
 
-[Developer Chrome Extension Installation steps](https://github.com/Canvas-Code-Capstone/Canvas-Code/blob/master/frontend/canvas-chrome-ext/README.md)
+[Developer Chrome Extension Installation steps](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Developer-Chrome-Extension-Installation)
 
 [Chrome API Server Documentation](https://github.com/Canvas-Code-Capstone/Canvas-Code/tree/master/backend/chromeApiServer)
 
