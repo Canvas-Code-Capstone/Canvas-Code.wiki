@@ -1,0 +1,175 @@
+# Overview 
+
+This document contains all the technical specifications planned, implemented, and requirements to launch the Canvas Code extension.  
+
+# Architecture 
+
+We will be approaching this with the microservice pattern to enable a more dynamic and modular application that can be easily iterated upon in later versions. This design will also help us encapsulate sensitive data and manage data transfer more securely. Our backend design will use the SpringBoot framework in Java, and the frontend design will use React framework with JSX and webpack management to manipulate the DOM. 
+![image](https://user-images.githubusercontent.com/32443614/217690595-61c95820-8087-4351-9ce6-be0852666512.png)
+
+Figure 1. Product Architecture Diagram 
+
+To host our application, we will use a Seattle University Linux server. This will allow us to utilize the g++ capabilities that already exist in the Linux environment. Our program will ssh into the SU server, transparently to the customer, to establish a connection to compile and execute submissions. 
+
+# Oauth2/SSO Flow 
+
+To access Canvas’ API, we will follow Canvas’ OAuth2 protocol, designed to let third-party applications authenticate and perform actions on behalf of the user. This doesn’t require saving the users’ credentials. Canvas’ oAuth2 protocol, can be broken down into the four main steps listed below. 
+
+1. Client ID & Secret 
+   
+        a. Before the token exchange can begin, an application must be registered with the instance of canvas. This is done through campus administration.  
+        b. Upon approval, the provided developer keys are used to start the token exchange. 
+
+2. User Redirect 
+
+        a. The application will ask the user to redirect to canvas and grant it access on the user’s behalf. 
+        b. This will take the form of a get request passing the client id to canvas. 
+
+3. Redirect back to URI 
+        
+        a. Once the redirect is approved by the user the application will redirect the user to some URI along with a response to the application. 
+        b. The response will contain a code to help generate an access key. 
+
+4. Requesting the access key 
+
+        a. A post request is sent to login/oauth2/token with the code, client secret, and client ID. 
+        b. Canvas will then respond with an OAuth access token that will allow the application to make requests to the API. 
+
+![image](https://user-images.githubusercontent.com/32443614/217691139-e146762f-5b3c-4e99-b2d3-de323008d9be.png)
+
+Figure 2. User Authentication with Oauth 
+
+# Scenarios 
+
+For this workflow, we have two scenarios, 1) student submission and 2) instructor/TA grading. In figures 3 and 4, we walk through the process for what the student and instructor can expect their workflows to be based on the browser extension design. 
+ 
+![image](https://user-images.githubusercontent.com/32443614/217691200-b90f2dd3-aea2-4aaa-882c-51c2fa328078.png)
+
+Figure 3. Code Execution Sequence Diagram for student on a custom server 
+ 
+![image](https://user-images.githubusercontent.com/32443614/217691236-fb7bec33-250d-42b4-883b-cca3352f53c6.png)
+
+Figure 4. Code Execution Sequence Diagram for Instructor on a custom server 
+
+Our end-to-end happy path scenario, involving both the student and teacher is detailed below: 
+
+1. **Instructor** uploads the evaluation script (a makefile) for the given assignment to Canvas: 
+
+        a. Instructor identifies the course and assignment, uploads the files required for the assignment, and along with the evaluation script on Canvas.  
+        b. The folder in which the makefile is uploaded must be named the assignment id that it is associated with. 
+        c. Students will not be able to validate their submission if the evaluation script is absent. 
+
+2. **Student **checks to see if their code files pass the evaluation test before submitting their code: 
+
+        a. A student will see the extension injected file upload button and evaluate submission buttons on the assignment page. 
+        b. When clicking the file upload button, the student selects the files they want to validate for this assignment. 
+        c. Once the files are added, the student clicks on the evaluate submission button.  
+        d. The extension makes a post request to our backend API server with the uploaded files as a parameter of the type multipart/form-data. On the backend, an API is invoked that will compile their assignment using the evaluation script uploaded by the instructor on Canvas or provided by the student in their submission. A success Boolean (pass/fail) is returned along with the compiler output if there is a compilation error. Executes the make command. 
+                i. Upon successful evaluation, the student is shown a success message that the files are ready for submission. The success message does not mean that the files are submitted for the assignment. The student must manually upload the files using the Canvas submit button on the assignment page. 
+                ii. If the evaluation fails, a small portion of the error message is displayed to the student, which they can use to rectify errors in the submission and try again. 
+
+3. Once the student has submitted the assignment, the instructor executes the code and can view the output from within the Canvas via the Chrome extension: 
+
+        a. The instructor opens the Canvas SpeedGrader for the assignment to grade the student’s submission. 
+        b. Upon page load, an API is invoked on the backend server which will fetch the student’s submission files and the makefile associated with the assignment, write the files to a submission directory, and return a response to the extension. The response includes the names of the files, their contents (code), and the name of the submission directory. 
+        c. The extension will render the read-only view of the code and a terminal window by parsing the API response. 
+                i. The read-only view of the code will be built using the code and names of each file from the API response. 
+                ii. In the terminal window, the extension will automatically connect to the SU-hosted Linux environment via SSH and navigate to the submission directory. 
+        d. The instructor can click through each tab of the read-only view to examine the code from each submission file. 
+        e. The instructor will either navigate to the terminal interface, located below the read-only view of the student’s code, or press the play button, to execute the code. 
+                i. Button:  
+                        1. First the grader clicks on the play button. The code will be automatically compiled and executed.  
+                        2. During run time, the SSH terminal will be established to allow the grader to interact with the program. 
+                        3. To terminate the program, the grader will click on the stop button. 
+                ii. Terminal:  
+                        1. First, the grader will compile the code using the makefile, which will produce the executable file. 
+                        2. Then, the grader will run the executable file. 
+                        3. With full SSH access, the grader is free to interact with and terminate the program, if necessary. 
+        f. After assessing a student’s submission, the instructor will open the student drop down menu in the Canvas UI, select the next student submission to assess and repeat steps 3b-3e. 
+
+# Instructor View – Read-Only Code View and SSH Terminal 
+
+We are providing a read-only view of the student code submission files and a terminal window where the instructor can execute the student submission files within the Canvas SpeedGrader UI.  
+
+## High-Level Architecture 
+
+Chrome Extension 
+        * Connects directly to the SeattleU Hosted server via SSH 
+        * Makes API calls to the Spring Boot App 
+        * Compile/execute code on the SeattleU Hosted Server through the embedded terminal 
+
+Spring Boot App  
+        * Runs in the SeattleU Hosted Server 
+        * Makes external Canvas API calls via REST 
+        * Create submission directory locally on the SeattleU Hosted Server 
+
+![image](https://user-images.githubusercontent.com/32443614/217692186-9651097c-d86f-46e7-b103-ff9384b3fe07.png)
+
+Figure 5. Canvas Code Extension Architecture 
+
+Diagram 6 shows the sequence of events and interactions between each component of the SSH solution, including the external API call to Canvas. 
+
+**NEED NEW IMAGE**
+
+Figure 6. SSH Full Sequence Workflow 
+
+Below, the diagrams 7-10 are sections of Figure 6, separated for readability. 
+
+![image](https://user-images.githubusercontent.com/32443614/217692398-81956798-1750-4235-8c99-31b645d2c786.png)
+
+Figure 7. Creating the Read-Only View 
+
+![image](https://user-images.githubusercontent.com/32443614/217692470-d1c20f3f-1c29-4863-8505-f04d48525955.png)
+
+Figure 8. Connect to Terminal Submission Direction in SSH Server 
+
+![image](https://user-images.githubusercontent.com/32443614/217692508-ecc6815e-d782-432b-a0e6-c0605549f623.png)
+
+Figure 9. Instructor Executes Code and Grades Assignment 
+
+![image](https://user-images.githubusercontent.com/32443614/217692537-48c01463-fbf5-4ba4-b2c6-3d73aaf034bf.png)
+
+Figure 10.  Instructor Exits SpeedGrader or Switches Students 
+
+## Execute Code using Terminal Commands 
+
+The instructor has full access to the SU-hosted server, via the SSH terminal. They handle executing the makefile to build the code and create the executable.  
+
+![image](https://user-images.githubusercontent.com/32443614/217692640-b3d7cc59-b495-491a-8701-dc963979b808.png)
+
+Figure 11. Execute Code via Terminal 
+
+## Execute Code using Play Button 
+
+Pressing the play button should automatically input commands into the terminal 
+
+![image](https://user-images.githubusercontent.com/32443614/217692712-2e7e2516-cea1-46d8-880f-0b6cea411eaf.png)
+
+Figure 12. Execute Code via Extension Play Button 
+
+# Student View – Frontend **WIP**
+
+Summary, high level architecture, flow diagram 
+
+Window: 
+
+Document Object Model (DOM):  
+
+ 
+
+Content/DOM Model 
+
+ 
+![image](https://user-images.githubusercontent.com/32443614/217692893-69bc836b-5b79-4b80-b379-2586751ee54d.png)
+
+Figure 13. Extension Content 
+
+![image](https://user-images.githubusercontent.com/32443614/217692940-1af54f40-d84e-4a0e-bf72-4bb703ed9200.png)
+
+Figure 14. DOM Model 
+
+Explanation of chrome extension message passing (content, injection, background script) 
+
+Manifest Json V3 
+
+Sequence Diagram from students POV 
