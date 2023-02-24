@@ -1,9 +1,9 @@
 # Steps to set up Server
 1. Connect to SU Global Protect VPN 
     1. Not necessary if you're on campus wifi 
-2. Open SSH session into SU server: ssh <<SU server hostname>>
+2. Open SSH session into SU server: ssh &lt;SU server hostname&gt;
     1. Use this session to monitor stuff (i.e. creation of submission directories, check for idle SSH sessions)  
-        * Open another SSH session into SU server, to setup port forwarding channel: ssh -L 8080:localhost:8080 <<SU server hostname>>
+        * Open another SSH session into SU server, to setup port forwarding channel: ssh -L 8080:localhost:8080 &lt;SU server hostname&gt;
     2. Temporary workaround for now before we get SSL certificates setup for Spring Boot app
         * In port-forwarded SSH session, navigate to spring-boot-server directory, then run the Spring Boot app: java -jar chromeApiServer-0.0.1-SNAPSHOT.jar 
 3. Local setup:
@@ -25,7 +25,8 @@
  
 
 # Notes: 
-SSH sessions that are auto-opened in the extension should be logged out automatically in the code, but double check before logging out that there are no idle sessions 
-* who:  view current SSH logins (1 minimum or 2 if you still have port-forwarded session open) 
-* ps -ef | head -1; ps -ef | grep sshd: view all SSH processes and their process IDs (PID column) 
-* kill <<pid number>>: terminate session by process ID (use number from PID column, not the parent process ID PPID column) 
+* Contact SU support for server credentials
+* SSH sessions that are auto-opened in the extension should be logged out automatically in the code, but double check before logging out that there are no idle sessions 
+   * who:  view current SSH logins (1 minimum or 2 if you still have port-forwarded session open) 
+   * ps -ef | head -1; ps -ef | grep sshd: view all SSH processes and their process IDs (PID column) 
+   * kill &lt;pid number&gt;: terminate session by process ID (use number from PID column, not the parent process ID PPID column) 
