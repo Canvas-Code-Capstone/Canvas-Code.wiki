@@ -7,11 +7,11 @@
     2. Temporary workaround for now before we get SSL certificates setup for Spring Boot app
         * In port-forwarded SSH session, navigate to spring-boot-server directory, then run the Spring Boot app: java -jar chromeApiServer-0.0.1-SNAPSHOT.jar 
 3. Local setup:
-    1. In backend/ssh-web-server directory, create a .env  file with the following variables: 
+    1. [REQUIRED] In backend/ssh-web-server directory, create a .env  file with the following variables: 
         * NODE_PORT = 8000
         * EXPRESS_PORT = 7000 
         * SSH_PORT = 22 
-        * SU_HOST, SU_PW, SU_USER: see email from Renny for credentials 
+        * SU_HOST, SU_PW, SU_USER: contact support for your email and pw 
     2. Navigate to backend/ssh-web-server directory, then: 
         1. Install dependencies, if necessary: npm install 
         2. Run the node server: npm run start 
