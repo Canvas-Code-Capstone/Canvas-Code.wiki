@@ -1,11 +1,12 @@
 # Steps to set up Server
 1. Connect to SU Global Protect VPN 
-    1. Not necessary if you're on campus wifi 
-2. Open SSH session into SU server: `ssh <SU server hostname>`
-    1. Use this session to monitor stuff (i.e. creation of submission directories, check for idle SSH sessions)  
-        * Open another SSH session into SU server, to setup port forwarding channel: `ssh -L 8080:localhost:8080 <SU server hostname>`
-    2. Temporary workaround for now before we get SSL certificates setup for Spring Boot app
-        * In port-forwarded SSH session, navigate to spring-boot-server directory, then run the Spring Boot app: `java -jar chromeApiServer-0.0.1-SNAPSHOT.jar` 
+    * Not necessary if you're on campus wifi 
+2. SU server setup
+    1. Open SSH session into SU server: `ssh <SU server hostname>`
+       * Use this session to monitor stuff (i.e. creation of submission directories, check for idle SSH sessions)  
+    2. Open another SSH session into SU server, to setup port forwarding channel: `ssh -L 8080:localhost:8080 <SU server hostname>`
+       * Temporary workaround for now before we get SSL certificates setup for Spring Boot app
+    3. In port-forwarded SSH session, navigate to spring-boot-server directory, then run the Spring Boot app: `java -jar chromeApiServer-0.0.1-SNAPSHOT.jar` 
 3. Local setup:
     1. [REQUIRED] In `backend/ssh-web-server directory`, create a `.env`  file with the following variables: 
         * `NODE_PORT = 8000`
