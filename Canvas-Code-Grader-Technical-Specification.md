@@ -78,7 +78,13 @@ Our end-to-end happy path scenario, involving both the student and teacher is de
                         3. With full SSH access, the grader is free to interact with and terminate the program, if necessary. 
         f. After assessing a student’s submission, the instructor will open the student drop down menu in the Canvas UI, select the next student submission to assess and repeat steps 3b-3e. 
 
-# Student View – Frontend **WIP**
+
+# System Architecture
+
+
+![image](https://user-images.githubusercontent.com/32443614/222613470-a85c7781-e00d-463c-a1a9-d41dabcf261d.png)
+
+## Student View – Frontend **WIP**
 
 Using Reacts framework and integration with webpack, we can package the frontend components to render on Canvas’ pages using static references of our code.  
 Explanation of chrome extension message passing (content, injection, background script) 
@@ -105,17 +111,7 @@ Figure 14. DOM Model
 
 We are providing a read-only view of the student code submission files and a terminal window where the instructor can execute the student submission files within the Canvas SpeedGrader UI.  
 
-## High-Level Architecture 
 
-Chrome Extension 
-        * Connects directly to the SeattleU Hosted server via SSH 
-        * Makes API calls to the Spring Boot App 
-        * Compile/execute code on the SeattleU Hosted Server through the embedded terminal 
-
-Spring Boot App  
-        * Runs in the SeattleU Hosted Server 
-        * Makes external Canvas API calls via REST 
-        * Create submission directory locally on the SeattleU Hosted Server 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692186-9651097c-d86f-46e7-b103-ff9384b3fe07.png)
 
