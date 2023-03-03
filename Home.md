@@ -10,9 +10,9 @@ Our solution is a browser extension, starting with a chrome extension applicatio
 # Documentation
 [Technical Specification Doc](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Grader-Technical-Specification)
 
-[Developer Chrome Extension Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Developer-Chrome-Extension-Set-Up-Guide)
+[Canvas Code Grader Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Grader-Extension-Set-Up-Guide)
 
-[SSH Terminal Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/SSH-Terminal-Set-Up-Guide)
+[Canvas Code Grader SSH Terminal Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Grader-SSH-Terminal-Set-Up-Guide)
 
 [Canvas Code Grader Spring-Boot Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Spring-Boot-Set-Up-Guide)
 
