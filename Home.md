@@ -14,11 +14,11 @@ Our solution is a browser extension, starting with a chrome extension applicatio
 
 [SSH Terminal Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/SSH-Terminal-Set-Up-Guide)
 
-[Canvas Code Spring-Boot Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Spring-Boot-Set-Up-Guide)
+[Canvas Code Grader Spring-Boot Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Spring-Boot-Set-Up-Guide)
 
 [Canvas Code Grader Run Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Grader-Run-Guide)
 
-[Chrome API Server Documentation](https://github.com/Canvas-Code-Capstone/Canvas-Code/tree/master/backend/chromeApiServer)
+[Canvas Code Grader API Documentation](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Grader-API-Documentation)
 
 
 
