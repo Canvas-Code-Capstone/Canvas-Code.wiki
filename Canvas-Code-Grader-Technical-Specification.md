@@ -152,7 +152,7 @@ Figure 12. Instructor Executes Code and Grades Assignment
 
 Figure 13.  Instructor Exits SpeedGrader or Switches Students 
 
-## Execute Code using Terminal Commands 
+### Execute Code using Terminal Commands 
 
 The instructor has full access to the SU-hosted server, via the SSH terminal. They handle executing the makefile to build the code and create the executable.  
 
@@ -160,7 +160,7 @@ The instructor has full access to the SU-hosted server, via the SSH terminal. Th
 
 Figure 13\. Execute Code via Terminal 
 
-## Execute Code using Play Button 
+### Execute Code using Play Button 
 
 Pressing the play button should automatically input commands into the terminal 
 
