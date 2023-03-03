@@ -25,7 +25,7 @@
 
  
 
-# Notes: 
+# Notes 
 * Contact SU support for server credentials
 * SSH sessions that are auto-opened in the extension should be logged out automatically in the code, but double check before logging out that there are no idle sessions 
    * `who`:  view current SSH logins (1 minimum or 2 if you still have port-forwarded session open) 
