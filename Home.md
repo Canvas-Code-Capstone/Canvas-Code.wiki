@@ -24,16 +24,11 @@ Our solution is a browser extension, starting with a chrome extension applicatio
 
 
 # Developers
-[fkogge](https://github.com/fkogge)
-
-[gaaliciA1990](https://github.com/gaaliciA1990)
-
-[hectorJH](https://github.com/hectorJH)
-
-[oshamoil](https://github.com/oshamoil)
-
-[Silvuurleaf](https://github.com/Silvuurleaf)
-
+[fkogge](https://github.com/fkogge),
+[gaaliciA1990](https://github.com/gaaliciA1990),
+[hectorJH](https://github.com/hectorJH),
+[oshamoil](https://github.com/oshamoil),
+[Silvuurleaf](https://github.com/Silvuurleaf),
 [SanchitaJain4](https://github.com/SanchitaJain4)
 
 
