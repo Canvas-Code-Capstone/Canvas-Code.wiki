@@ -81,8 +81,21 @@ Our end-to-end happy path scenario, involving both the student and teacher is de
 
 # System Architecture
 
+## High Level Overview
+
+Chrome Extension 
+*  Connects directly to the SeattleU Hosted server via SSH 
+*  Makes API calls to the Spring Boot App 
+*  Compile/execute code on the SeattleU Hosted Server through the embedded terminal 
+
+Spring Boot App  
+*  Runs in the SeattleU Hosted Server 
+*  Makes external Canvas API calls via REST 
+*  Create submission directory locally on the SeattleU Hosted Server 
 
 ![image](https://user-images.githubusercontent.com/32443614/222613470-a85c7781-e00d-463c-a1a9-d41dabcf261d.png)
+
+Figure 5. Canvas Code Extension Architecture
 
 ## Student View – Frontend **WIP**
 
@@ -101,45 +114,43 @@ Content/DOM Model
  
 ![image](https://user-images.githubusercontent.com/32443614/217692893-69bc836b-5b79-4b80-b379-2586751ee54d.png)
 
-Figure 13. Extension Content 
+Figure 6. Extension Content 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692940-1af54f40-d84e-4a0e-bf72-4bb703ed9200.png)
 
-Figure 14. DOM Model 
+Figure 7. DOM Model 
 
-# Instructor View – Read-Only Code View and SSH Terminal 
+## Instructor View – Read-Only Code View and SSH Terminal 
 
 We are providing a read-only view of the student code submission files and a terminal window where the instructor can execute the student submission files within the Canvas SpeedGrader UI.  
 
-
-
 ![image](https://user-images.githubusercontent.com/32443614/217692186-9651097c-d86f-46e7-b103-ff9384b3fe07.png)
 
-Figure 5. Canvas Code Extension Architecture 
+Figure 8. Canvas Code Extension Architecture 
 
-Diagram 6 shows the sequence of events and interactions between each component of the SSH solution, including the external API call to Canvas. 
+Diagram 9 shows the sequence of events and interactions between each component of the SSH solution, including the external API call to Canvas. 
 
 **NEED NEW IMAGE**
 
-Figure 6. SSH Full Sequence Workflow 
+Figure 9. SSH Full Sequence Workflow 
 
-Below, the diagrams 7-10 are sections of Figure 6, separated for readability. 
+Below, the diagrams 10-13 are sections of Figure 6, separated for readability. 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692398-81956798-1750-4235-8c99-31b645d2c786.png)
 
-Figure 7. Creating the Read-Only View 
+Figure 10. Creating the Read-Only View 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692470-d1c20f3f-1c29-4863-8505-f04d48525955.png)
 
-Figure 8. Connect to Terminal Submission Direction in SSH Server 
+Figure 11. Connect to Terminal Submission Direction in SSH Server 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692508-ecc6815e-d782-432b-a0e6-c0605549f623.png)
 
-Figure 9. Instructor Executes Code and Grades Assignment 
+Figure 12. Instructor Executes Code and Grades Assignment 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692537-48c01463-fbf5-4ba4-b2c6-3d73aaf034bf.png)
 
-Figure 10.  Instructor Exits SpeedGrader or Switches Students 
+Figure 13.  Instructor Exits SpeedGrader or Switches Students 
 
 ## Execute Code using Terminal Commands 
 
@@ -147,7 +158,7 @@ The instructor has full access to the SU-hosted server, via the SSH terminal. Th
 
 ![image](https://user-images.githubusercontent.com/32443614/217692640-b3d7cc59-b495-491a-8701-dc963979b808.png)
 
-Figure 11. Execute Code via Terminal 
+Figure 13\. Execute Code via Terminal 
 
 ## Execute Code using Play Button 
 
@@ -155,5 +166,5 @@ Pressing the play button should automatically input commands into the terminal
 
 ![image](https://user-images.githubusercontent.com/32443614/217692712-2e7e2516-cea1-46d8-880f-0b6cea411eaf.png)
 
-Figure 12. Execute Code via Extension Play Button 
+Figure 14. Execute Code via Extension Play Button 
 
