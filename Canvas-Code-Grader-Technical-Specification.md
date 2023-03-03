@@ -74,7 +74,7 @@ Our end-to-end happy path scenario, involving both the student and teacher is de
                 i. The read-only view of the code will be built using the code and names of each file from the API response. 
                 ii. In the terminal window, the extension automatically connects to the SU-hosted Linux environment via SSH and navigates to the submission directory. 
         d. The instructor can click through each submission file using the tab of the read-only view to examine the contents. 
-        e. The instructor will either navigate to the terminal interface, located below the read-only view of the student’s code, or press the play button, to execute the code. 
+        e. The instructor will either navigate to the terminal interface, located below the read-only view of the student’s code, or press the build button, to execute the code. 
                 i. Button:  
                         1. First the grader clicks on the build button. The code will be automatically compiled. The terminal view will display the commands ran to compile the submission.  
                         2. The executable file will be displayed in highlighted font in the open directory created, leaving the following commands on the terminal: “./”.   
@@ -167,11 +167,11 @@ The instructor has full access to the SU-hosted server, via the SSH terminal. Th
 
 Figure 13\. Execute Code via Terminal 
 
-### Execute Code using Play Button 
+### Execute Code using Build Button 
 
-Pressing the play button should automatically input commands into the terminal 
+Pressing the build button should automatically input commands into the terminal 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692712-2e7e2516-cea1-46d8-880f-0b6cea411eaf.png)
 
-Figure 14. Execute Code via Extension Play Button 
+Figure 14. Execute Code via Extension Build Button 
 
