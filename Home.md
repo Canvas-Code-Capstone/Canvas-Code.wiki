@@ -10,9 +10,11 @@ Our solution is a browser extension, starting with a chrome extension applicatio
 # Documentation
 [How to run our program]() *wiki coming soon*
 
-[Developer Chrome Extension Installation steps](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Developer-Chrome-Extension-Installation)
+[Developer Chrome Extension Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Developer-Chrome-Extension-Installation)
 
-[SSH Terminal Instructor Set Up steps](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/SSH-Terminal-Instructor-View-Set-Up)
+[SSH Terminal Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/SSH-Terminal-Instructor-View-Set-Up)
+
+[Canvas Code Spring-Boot Set Up Guide]() *wiki coming soon*
 
 [Chrome API Server Documentation](https://github.com/Canvas-Code-Capstone/Canvas-Code/tree/master/backend/chromeApiServer)
 
