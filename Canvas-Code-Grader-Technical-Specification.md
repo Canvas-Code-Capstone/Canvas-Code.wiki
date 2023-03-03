@@ -15,25 +15,16 @@ To host our application, we will use a Seattle University Linux server. This wil
 
 To access Canvas’ API, we will follow Canvas’ OAuth2 protocol, designed to let third-party applications authenticate and perform actions on behalf of the user. This doesn’t require saving the users’ credentials. Canvas’ oAuth2 protocol, can be broken down into the four main steps listed below. 
 
-1. Client ID & Secret 
-   
-        a. Before the token exchange can begin, an application must be registered with the instance of canvas. This is done through campus administration.  
-        b. Upon approval, the provided developer keys are used to start the token exchange. 
+1. Register the applications with the SU Canvas instance, completed through campus administration. When approved, the developer keys (Client ID & Secret) are used to begin the token exchange. 
 
-2. User Redirect 
+2. Redirect the user to canvas using GET request for the redirect URL.  
+   1. Canvas Oauth2 URL: 
 
-        a. The application will ask the user to redirect to canvas and grant it access on the user’s behalf. 
-        b. This will take the form of a get request passing the client id to canvas. 
+`GET https://<canvas-install-url>/login/oauth2/auth?client_id=XXX&response_type=code&state=YYY&redirect_uri=https://example.com/oauth2response`
 
-3. Redirect back to URI 
-        
-        a. Once the redirect is approved by the user the application will redirect the user to some URI along with a response to the application. 
-        b. The response will contain a code to help generate an access key. 
+3. Once the redirect is approved by the user, the application will redirect the user to a login URI along with a response from the application. The response generates a code to generate an access key. 
 
-4. Requesting the access key 
-
-        a. A post request is sent to login/oauth2/token with the code, client secret, and client ID. 
-        b. Canvas will then respond with an OAuth access token that will allow the application to make requests to the API. 
+4. A POST request is sent to login/oauth2/token with the code, client secret, and client ID. Canvas will respond with an Oauth access token that will allow the chrome extension to make requests to the Canvas API. 
 
 ![image](https://user-images.githubusercontent.com/32443614/217691139-e146762f-5b3c-4e99-b2d3-de323008d9be.png)
 
