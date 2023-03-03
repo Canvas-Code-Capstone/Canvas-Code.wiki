@@ -12,7 +12,7 @@ Our solution will be a browser extension, starting with a chrome extension appli
 
 [Developer Chrome Extension Installation steps](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Developer-Chrome-Extension-Installation)
 
-[SSH Terminal Instructor Set Up steps](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/SSH-Terminal---Instructor-View-Set-Up)
+[SSH Terminal Instructor Set Up steps](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/SSH-Terminal-Instructor-View-Set-Up)
 
 [Chrome API Server Documentation](https://github.com/Canvas-Code-Capstone/Canvas-Code/tree/master/backend/chromeApiServer)
 
