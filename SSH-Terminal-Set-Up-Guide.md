@@ -1,3 +1,5 @@
+To implement the SSH Terminal for the Instructor View, follow the steps below:
+
 # Steps to set up Server
 1. Connect to SU Global Protect VPN 
     * Not necessary if you're on campus wifi 
