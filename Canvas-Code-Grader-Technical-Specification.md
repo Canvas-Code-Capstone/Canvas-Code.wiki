@@ -78,6 +78,29 @@ Our end-to-end happy path scenario, involving both the student and teacher is de
                         3. With full SSH access, the grader is free to interact with and terminate the program, if necessary. 
         f. After assessing a student’s submission, the instructor will open the student drop down menu in the Canvas UI, select the next student submission to assess and repeat steps 3b-3e. 
 
+# Student View – Frontend **WIP**
+
+Using Reacts framework and integration with webpack, we can package the frontend components to render on Canvas’ pages using static references of our code.  
+Explanation of chrome extension message passing (content, injection, background script) 
+
+Manifest Json V3 
+
+Sequence Diagram from students POV 
+Window: 
+
+Document Object Model (DOM):  
+
+Content/DOM Model 
+
+ 
+![image](https://user-images.githubusercontent.com/32443614/217692893-69bc836b-5b79-4b80-b379-2586751ee54d.png)
+
+Figure 13. Extension Content 
+
+![image](https://user-images.githubusercontent.com/32443614/217692940-1af54f40-d84e-4a0e-bf72-4bb703ed9200.png)
+
+Figure 14. DOM Model 
+
 # Instructor View – Read-Only Code View and SSH Terminal 
 
 We are providing a read-only view of the student code submission files and a terminal window where the instructor can execute the student submission files within the Canvas SpeedGrader UI.  
@@ -138,29 +161,3 @@ Pressing the play button should automatically input commands into the terminal
 
 Figure 12. Execute Code via Extension Play Button 
 
-# Student View – Frontend **WIP**
-
-Summary, high level architecture, flow diagram 
-
-Window: 
-
-Document Object Model (DOM):  
-
- 
-
-Content/DOM Model 
-
- 
-![image](https://user-images.githubusercontent.com/32443614/217692893-69bc836b-5b79-4b80-b379-2586751ee54d.png)
-
-Figure 13. Extension Content 
-
-![image](https://user-images.githubusercontent.com/32443614/217692940-1af54f40-d84e-4a0e-bf72-4bb703ed9200.png)
-
-Figure 14. DOM Model 
-
-Explanation of chrome extension message passing (content, injection, background script) 
-
-Manifest Json V3 
-
-Sequence Diagram from students POV 
