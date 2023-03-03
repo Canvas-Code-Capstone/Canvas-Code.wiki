@@ -5,15 +5,15 @@
 This is a Chrome extension only.
 
 1. Clone the repo for [Canvas Code Grader](https://github.com/Canvas-Code-Capstone/Canvas-Code)
-2. To install the extension, open chrome and go to chrome://extensions, where you can manage your extensions.
-3. On the extension page in the top right, toggle the developer mode on
+2. Run `npm run build` in the terminal while in **Canvas-Code > frontend > canvas-chrome-ext** to populate the dist folder so it contains the manifest.json file. Extensions are loaded by using this file in chrome.
+3. To install the extension, open chrome and go to chrome://extensions, where you can manage your extensions.
+4. On the extension page in the top right, toggle the developer mode on
    <br> ![image](https://user-images.githubusercontent.com/32443614/217960734-9cb6a2aa-c5f1-4bee-9397-732fcdfb3094.png)
-4. Click "load unpacked" button in the upper left-hand side of the screen.
-    1. Make sure you've run `npm run build` while in **Canvas-Code > frontend > canvas-chrome-ext** to populate the dist folder so it contains the manifest.json file. Extensions are loaded by using this file in chrome.
+5. Click "load unpacked" button in the upper left-hand side of the screen.
    <br> ![image](https://user-images.githubusercontent.com/32443614/217960904-807cd526-7ea1-4827-91f6-bad387b19a21.png)
-5. Go to the directory where you saved the repo and navigate to **Canvas-Code > frontend > canvas-chrome-ext > dist**
+6. Go to the directory where you saved the repo and navigate to **Canvas-Code > frontend > canvas-chrome-ext > dist**
    and click *Select Folder*.
-6. The extension will appear on the extension page as *Canvas Code Grader*. <br> 
+7. The extension will appear on the extension page as *Canvas Code Grader*. <br> 
 ![image](https://user-images.githubusercontent.com/32443614/217960987-40cb5af2-5c49-4a58-8d5a-f2bf24f4c23d.png)
    
 
