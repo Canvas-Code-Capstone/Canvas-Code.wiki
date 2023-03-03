@@ -1,4 +1,4 @@
-# What is Canvas Code?
+# What is Canvas Code Grader?
 For our Master's Capstone, we are tasked with addressing an issue for Seattle University's (SU's) grading process for introductory computer science courses. Over two quarters, we scoped the issue and developed a Chrome extension for SU Canvas to simplify the student submission and grading process for coding assignments. 
 
 # Project Overview
