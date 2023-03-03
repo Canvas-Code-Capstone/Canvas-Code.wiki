@@ -5,7 +5,7 @@ This document contains all the technical specifications planned, implemented, an
 # Architecture 
 
 We will be approaching this with the microservice pattern to enable a more dynamic and modular application that can be easily iterated upon in later versions. This design will also help us encapsulate sensitive data and manage data transfer more securely. Our backend design will use the SpringBoot framework in Java, and the frontend design will use React framework with JSX and webpack management to manipulate the DOM. 
-![image](https://user-images.githubusercontent.com/32443614/217690595-61c95820-8087-4351-9ce6-be0852666512.png)
+![image](https://user-images.githubusercontent.com/32443614/222613470-a85c7781-e00d-463c-a1a9-d41dabcf261d.png)
 
 Figure 1. Product Architecture Diagram 
 
@@ -44,39 +44,47 @@ Figure 4. Code Execution Sequence Diagram for Instructor on a custom server
 
 Our end-to-end happy path scenario, involving both the student and teacher is detailed below: 
 
-1. **Instructor** uploads the evaluation script (a makefile) for the given assignment to Canvas: 
+1. Both the Student and Instructor/Grader will login into the extension with their Canvas accounts to grant permissions for the Canvas Code Grader extension. 
 
-        a. Instructor identifies the course and assignment, uploads the files required for the assignment, and along with the evaluation script on Canvas.  
-        b. The folder in which the makefile is uploaded must be named the assignment id that it is associated with. 
-        c. Students will not be able to validate their submission if the evaluation script is absent. 
+2. **Instructor** uploads the evaluation script (makefile) for the given assignment to Canvas after creating their assignment. This is only required if the assignment must meet their code structure requirements (Ex: Hello World)
 
-2. **Student **checks to see if their code files pass the evaluation test before submitting their code: 
+        a. The instructor must create a folder in their Files section on Canvas, named after the assignment ID associated with their created assignment.
+                i.  This is found in the URL of Canvas and is a number. This is used to search for the file associated with the assignment.
+        b. The evaluation script must be uploaded to the created folder and named _makefile_
+                i. Students will not be able to validate their submission if the evaluation script is absent. 
 
-        a. A student will see the extension injected file upload button and evaluate submission buttons on the assignment page. 
-        b. When clicking the file upload button, the student selects the files they want to validate for this assignment. 
-        c. Once the files are added, the student clicks on the evaluate submission button.  
-        d. The extension makes a post request to our backend API server with the uploaded files as a parameter of the type multipart/form-data. On the backend, an API is invoked that will compile their assignment using the evaluation script uploaded by the instructor on Canvas or provided by the student in their submission. A success Boolean (pass/fail) is returned along with the compiler output if there is a compilation error. Executes the make command. 
-                i. Upon successful evaluation, the student is shown a success message that the files are ready for submission. The success message does not mean that the files are submitted for the assignment. The student must manually upload the files using the Canvas submit button on the assignment page. 
-                ii. If the evaluation fails, a small portion of the error message is displayed to the student, which they can use to rectify errors in the submission and try again. 
+3. **Student** checks to see if their code files pass the evaluation test before submitting their code: 
 
-3. Once the student has submitted the assignment, the instructor executes the code and can view the output from within the Canvas via the Chrome extension: 
+        a. A student will see the extension injected _Evaluate_ button on the assignment page. 
+        b. When clicking the Evaluate button, the student selects the files they want to validate for this assignment.
+                 i. If the assignment doesn’t have an instructor provided evaluation script, the assignment will need to inform the student to upload their _makefile_ with their submission. 
+        c. Once the files are selected, the student clicks OK to start the evaluation. 
+                 i. The extension makes a `POST` request to our backend API server with the uploaded files as a parameter of the type multipart/form-data. 
+                 ii. An API is invoked that will compile their assignment using the evaluation script provided by the instructor or student. 
+                 iii. A success Boolean (pass/fail) is returned along with the compiler output if there is a compilation error.
+                                  1. Upon successful evaluation, the student is shown a success message that the files are ready for submission on Canvas. The evaluate does not submit the files on behalf of the students.  
+                                  2. If the evaluation fails, a small portion of the error message is displayed to the student, which they can use to correct errors in the submission and try again. 
+                                  
+4. After successful submission, the instructor/grader can grade the submission from within the Canvas via the Chrome extension:  
 
         a. The instructor opens the Canvas SpeedGrader for the assignment to grade the student’s submission. 
-        b. Upon page load, an API is invoked on the backend server which will fetch the student’s submission files and the makefile associated with the assignment, write the files to a submission directory, and return a response to the extension. The response includes the names of the files, their contents (code), and the name of the submission directory. 
-        c. The extension will render the read-only view of the code and a terminal window by parsing the API response. 
+        b. Upon page load, an API is invoked on the backend server to fetch the student’s submission files and the evaluation script associated with the assignment.  
+                i. The backend writes the files to a submission directory and return a response to the extension that contains the names of the files, their contents (code), and the name of the submission directory. 
+        c. The extension renders the read-only view of the code and a terminal window by parsing the API response. 
                 i. The read-only view of the code will be built using the code and names of each file from the API response. 
-                ii. In the terminal window, the extension will automatically connect to the SU-hosted Linux environment via SSH and navigate to the submission directory. 
-        d. The instructor can click through each tab of the read-only view to examine the code from each submission file. 
+                ii. In the terminal window, the extension automatically connects to the SU-hosted Linux environment via SSH and navigates to the submission directory. 
+        d. The instructor can click through each submission file using the tab of the read-only view to examine the contents. 
         e. The instructor will either navigate to the terminal interface, located below the read-only view of the student’s code, or press the play button, to execute the code. 
                 i. Button:  
-                        1. First the grader clicks on the play button. The code will be automatically compiled and executed.  
-                        2. During run time, the SSH terminal will be established to allow the grader to interact with the program. 
-                        3. To terminate the program, the grader will click on the stop button. 
+                        1. First the grader clicks on the build button. The code will be automatically compiled. The terminal view will display the commands ran to compile the submission.  
+                        2. The executable file will be displayed in highlighted font in the open directory created, leaving the following commands on the terminal: “./”.   
+                        3. The instructor will then need to input the name of the executable file in command line, `./<NameOfExecutable>` and hit enter. This will establish the SSH connection and the grader can interact with the program during run time. 
+                        4. To terminate the program, the grader will click on the stop button. 
                 ii. Terminal:  
                         1. First, the grader will compile the code using the makefile, which will produce the executable file. 
                         2. Then, the grader will run the executable file. 
                         3. With full SSH access, the grader is free to interact with and terminate the program, if necessary. 
-        f. After assessing a student’s submission, the instructor will open the student drop down menu in the Canvas UI, select the next student submission to assess and repeat steps 3b-3e. 
+        f. After assessing a student’s submission, the instructor will open the student drop down menu in the Canvas UI, select the next student submission to assess and repeat steps 4b-4e. 
 
 
 # System Architecture
@@ -93,7 +101,6 @@ Spring Boot App
 *  Makes external Canvas API calls via REST 
 *  Create submission directory locally on the SeattleU Hosted Server 
 
-![image](https://user-images.githubusercontent.com/32443614/222613470-a85c7781-e00d-463c-a1a9-d41dabcf261d.png)
 
 Figure 5. Canvas Code Extension Architecture
 
