@@ -4,12 +4,12 @@ This document contains all the technical specifications planned, implemented, an
 
 # Architecture 
 
-We will be approaching this with the microservice pattern to enable a more dynamic and modular application that can be easily iterated upon in later versions. This design will also help us encapsulate sensitive data and manage data transfer more securely. Our backend design will use the SpringBoot framework in Java, and the frontend design will use React framework with JSX and webpack management to manipulate the DOM. 
+We approached this with the microservice pattern to enable a more dynamic and modular application that can be easily iterated upon in later versions. This design helps us encapsulate sensitive data and manage data transfer more securely. Our backend design uses the SpringBoot framework in Java, and the frontend design uses React framework with JSX, Javascript, and webpack management to manipulate the DOM. 
 ![image](https://user-images.githubusercontent.com/32443614/222613470-a85c7781-e00d-463c-a1a9-d41dabcf261d.png)
 
 Figure 1. Product Architecture Diagram 
 
-To host our application, we will use a Seattle University Linux server. This will allow us to utilize the g++ capabilities that already exist in the Linux environment. Our program will ssh into the SU server, transparently to the customer, to establish a connection to compile and execute submissions. 
+To host our application, we used a Seattle University Linux server. This allows us to utilize the g++ capabilities that already exist in the Linux environment. Our program will ssh into the SU server, transparently to the customer, to establish a connection to compile and execute submissions for grading. 
 
 # Oauth2/SSO Flow 
 
@@ -101,77 +101,127 @@ Spring Boot App
 *  Makes external Canvas API calls via REST 
 *  Create submission directory locally on the SeattleU Hosted Server 
 
+![image](https://user-images.githubusercontent.com/32443614/223276699-b91e8893-73a4-48f1-ad3e-10d5a733dd97.png)
 
 Figure 5. Canvas Code Extension Architecture
 
-## Student View – Frontend **WIP**
+## Frontend
+The elements created are sectioned into two parts; Student View elements and Instructor view elements. All elements are JS objects injected into the D.O.M. of the canvas webpages. The DOM is an object that represents the structure of a webpage. The document object has elements (other objects) and methods just like any other JavaScript object. Referencing these methods and objects within a document allow for reading and writing to the DOM which in turn will modify the browser’s representation of a webpage. Using Reacts framework and integration with webpack, we can package the frontend components to render on Canvas’ pages using static references of our code. 
 
-Using Reacts framework and integration with webpack, we can package the frontend components to render on Canvas’ pages using static references of our code.  
-Explanation of chrome extension message passing (content, injection, background script) 
-
-Manifest Json V3 
-
-Sequence Diagram from students POV 
-Window: 
-
-Document Object Model (DOM):  
-
-Content/DOM Model 
-
+DOM can be visualized as a tree of elements/objects that exist within our webpage. Elements created for the student and instructor view are JS objects that are injected into the existing DOM tree hierarchy. 
  
-![image](https://user-images.githubusercontent.com/32443614/217692893-69bc836b-5b79-4b80-b379-2586751ee54d.png)
+![image](https://user-images.githubusercontent.com/32443614/223276830-a4b83877-091a-4b40-807d-e99404bde1ce.png)
 
-Figure 6. Extension Content 
+Figure 6. DOM Architecture
 
-![image](https://user-images.githubusercontent.com/32443614/217692940-1af54f40-d84e-4a0e-bf72-4bb703ed9200.png)
+There are 4 main components to create the chrome extension.  
 
-Figure 7. DOM Model 
+1. Manifest.json file 
 
-## Instructor View – Read-Only Code View and SSH Terminal 
+1. Content scripts 
 
+1. Background Scripts 
+
+1. Popup page(s) 
+
+### Manifest.json 
+
+Is the skeleton of our extension. It contains basic information such as the title, description, and manifest version being used. Additionally, the manifest guides the browser when to use extension. This includes what pages/urls that extension can actively be used on, permissions alloted, and the files/scripts that can be used. 
+
+### Content Scripts 
+
+A content script is a script that runs in a specific context in a webpage. The context is set within the Manifest.json, based on the accepted URLs. Content scripts have access to the DOM tree allowing for reading and manipulation of the DOM and therefore webpage.  
+
+The content script allowed us dynamically create DOM elements like buttons that were injected within the webpage. Our custom DOM elements were given event listeners that could then contact our backend to send files and receive a response.  The response could then be handled and further information could then be routed to the background script. 
+
+### Background Scripts (Service Worker) 
+
+Background scripts are a part of the browser. They help perform actions that don’t directly access the DOM/webpage. Instead, the integration with the browser allows the background script to listen for events such as new tabs being opened, button clicks, or even open new tabs/windows. 
+
+For our project we leveraged the background scripts to receive messages from the content scripts and open new pages with the results of a student submission.  
+
+### Popup Pages 
+
+Popup pages are additional HMTL/JS elements that are optional to in a chrome extension. For our project we had a extension popup and a submission results popup. The extension popup briefly explained the application and was the entry point for our user authentication. The submission popup provided the user with feedback about their assignment submissions. 
+
+### Student View - Code Submission Validation
+![image](https://user-images.githubusercontent.com/32443614/223277090-17b29fbc-13bb-405d-9e4b-a7bbb0d29571.png)
+
+Figure 7. Student View Frontend
+
+1. Content script is loaded by the manifest.json 
+1. Content is given access to the D.O.M. 
+1. Student content script creates a script element (inject script) 
+1. Inject script is injected into the D.O.M. along with its child objects and methods (I.e. injected button). 
+1. A click event is detected, and file(s) are sent from the DOM back to the inject script. 
+1. The inject script formats the files and sends them in a POST request to the backend server and receives the server’s response. 
+1. The inject script sends the server response back upstream to the content script to be processed. 
+1. The content script sends the proper message type and data to the background script and receives an acknowledgement. 
+1. The background script uses the Chrome API to generates a new window that displays the results or any errors that occurred during the process.  
+
+### Instructor View - Read-Only Code View & SSH Terminal
+![image](https://user-images.githubusercontent.com/32443614/223277527-c1f15b60-6d52-4c87-983f-c5a73b743b2d.png)
+
+Figure 8. Instructor View Frontend 
+
+1. Content script is loaded by the manifest.json 
+1. Content is given access to the D.O.M. 
+1. Instructor content script creates a script element (inject script) 
+1. Inject script is injected into the D.O.M. along with its child objects and methods (I.e. Read-only view and ssh terminal). 
+1. A URL changes event is detected, and file(s) are loaded from the backend to the inject script. 
+1. The inject script retrieves the student submission files and validation script with a GET request to the backend server and receives the server’s response. 
+1. The inject script sends the server response back upstream to the content script to be processed. 
+1. The content script sends the proper message type and data to the background script and receives an acknowledgement. 
+1. The background script uses the Chrome API to generate a new window that displays the submission file data and ssh terminal connection. 
+
+## Backend
+### Student View – Validation Script and Code Compilation 
+We are simplifying the student submission process by allowing students to upload their files on Canvas and receive a validation check to ensure their code compiles before submitting their assignment. Instructors will no longer be required to create a validation script, typically written in Perl, for CS1, as our solution only requires the makefile for .cpp code files, either provided by the instructor or the student. Our system manages handling the files for executing the validation check.  
+
+![image](https://user-images.githubusercontent.com/32443614/223277755-8cfda037-f316-4a49-b77c-aaf7b500f5db.png)
+
+Figure 9. Canvas Code Student Sequence Workflow 
+
+### Instructor View – Read-Only Code View and SSH Terminal 
 We are providing a read-only view of the student code submission files and a terminal window where the instructor can execute the student submission files within the Canvas SpeedGrader UI.  
 
-![image](https://user-images.githubusercontent.com/32443614/217692186-9651097c-d86f-46e7-b103-ff9384b3fe07.png)
+Diagram 10 shows the sequence of events and interactions between each component of the SSH solution, including the external API call to Canvas. 
 
-Figure 8. Canvas Code Extension Architecture 
+![image](https://user-images.githubusercontent.com/32443614/223278350-5d5cdcd2-b8cc-45a5-b44a-9fa4e103e38d.png)
 
-Diagram 9 shows the sequence of events and interactions between each component of the SSH solution, including the external API call to Canvas. 
+Figure 10. SSH Full Sequence Workflow
 
-**NEED NEW IMAGE**
-
-Figure 9. SSH Full Sequence Workflow 
-
-Below, the diagrams 10-13 are sections of Figure 6, separated for readability. 
+Below, the diagrams 11-14 are sections of Figure 6, separated for readability. 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692398-81956798-1750-4235-8c99-31b645d2c786.png)
 
-Figure 10. Creating the Read-Only View 
+Figure 11. Creating the Read-Only View 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692470-d1c20f3f-1c29-4863-8505-f04d48525955.png)
 
-Figure 11. Connect to Terminal Submission Direction in SSH Server 
+Figure 12. Connect to Terminal Submission Direction in SSH Server 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692508-ecc6815e-d782-432b-a0e6-c0605549f623.png)
 
-Figure 12. Instructor Executes Code and Grades Assignment 
+Figure 13. Instructor Executes Code and Grades Assignment 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692537-48c01463-fbf5-4ba4-b2c6-3d73aaf034bf.png)
 
-Figure 13.  Instructor Exits SpeedGrader or Switches Students 
+Figure 14.  Instructor Exits SpeedGrader or Switches Students 
 
-### Execute Code using Terminal Commands 
+#### Execute Code using Terminal Commands 
 
 The instructor has full access to the SU-hosted server, via the SSH terminal. They handle executing the makefile to build the code and create the executable.  
 
 ![image](https://user-images.githubusercontent.com/32443614/217692640-b3d7cc59-b495-491a-8701-dc963979b808.png)
 
-Figure 13\. Execute Code via Terminal 
+Figure 14. Execute Code via Terminal 
 
-### Execute Code using Build Button 
+#### Execute Code using Build Button 
 
 Pressing the build button should automatically input commands into the terminal 
 
 ![image](https://user-images.githubusercontent.com/32443614/217692712-2e7e2516-cea1-46d8-880f-0b6cea411eaf.png)
 
-Figure 14. Execute Code via Extension Build Button 
+Figure 15. Execute Code via Extension Build Button 
 
