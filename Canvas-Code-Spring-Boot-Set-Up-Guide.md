@@ -1,7 +1,25 @@
 # Steps to set up the Spring Boot application
 1. Clone the repo for [Canvas Code Grader](https://github.com/Canvas-Code-Capstone/Canvas-Code). 
      1. All dependencies should automatically load with the maven file. 
-2. You have two options for starting up the Spring Boot app, either with the maven tab in your IDE or through the terminal. 
+2. In your IDE, navigate to `backend > chromeApiServer > src > main > resources > application.properties`. Update the file to include the following:
+    * `oauth.enabled=true`
+    * `canvas.url=[enterYourCanvasURL]`
+    * `canvas.secretKey=yourKeyHere`
+    * `canvas.clientId=yourClientIDHere`
+    * `canvas.clientSecret=yourClientSecretHere`
+
+This will set the profile for running the program with your Canvas developer key, secrets and IDs.
+
+![image](https://user-images.githubusercontent.com/32443614/223284995-fc5f6fd7-22b7-495d-806c-3b693978fb85.png)
+
+
+3. Next, navigate to the `pom.xml` file and update the `profiles` section. You can either remove them completely or replace them with your profiles. This enables you to run the profiles with Maven, not just through Spring-Boot.
+
+![image](https://user-images.githubusercontent.com/32443614/223285026-b6063190-e468-42d7-af8b-eba2233b5e3f.png)
+
+
+4. After configuring your properties and updating the pom.xml, you can start up Spring Boot app one of two ways, either with the maven tab in your IDE or through the terminal. 
+
 ## Maven Tab Steps
 1. On the side of your IDE (in this example, the upper right hand side) you should see a _maven_ tab like so. Click on it.
 
