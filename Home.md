@@ -16,12 +16,7 @@ Our solution is a browser extension, starting with a chrome extension applicatio
 
 [Canvas Code Grader Spring-Boot Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Spring-Boot-Set-Up-Guide)
 
-[Canvas Code Grader Run Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Grader-Run-Guide)
-
 [Canvas Code Grader API Documentation](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Grader-API-Documentation)
-
-
-
 
 # Developers
 [fkogge](https://github.com/fkogge),
