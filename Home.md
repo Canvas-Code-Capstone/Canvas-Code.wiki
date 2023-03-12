@@ -18,7 +18,7 @@ We have documented our architectural design for the entire system, as well as pr
 
 [Canvas Code Grader Spring-Boot Set Up Guide](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Spring-Boot-Set-Up-Guide)
 
-[Canvas Code Grader API Documentation](https://github.com/Canvas-Code-Capstone/Canvas-Code/wiki/Canvas-Code-Grader-API-Documentation)
+[Canvas Code Grader API Documentation](https://github.com/Canvas-Code-Capstone/Canvas-Code/blob/master/backend/chromeApiServer/swagger.yaml)
 
 # Developers
 [fkogge](https://github.com/fkogge),
